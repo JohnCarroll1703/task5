@@ -1,0 +1,1 @@
+CREATE INDEX idx_user_city_history ON weather_history (user_id, city, requested_at DESC);
