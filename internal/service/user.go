@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"fmt"
-	"golang.org/x/crypto/bcrypt"
+	"task5/internal/auth"
 	"task5/internal/config"
 	"task5/internal/model"
 	"task5/internal/repository"
@@ -23,7 +23,7 @@ func NewUserService(repo *repository.Repositories, cfg *config.Config) *UserServ
 }
 
 func (s *UserService) CreateUser(ctx context.Context, user schema.CreateUserRequest) error {
-	hashedPassword, err := hashPassword(user.Password)
+	hashedPassword, err := auth.HashPassword(user.Password)
 	if err != nil {
 		return fmt.Errorf("hash password: %w", err)
 	}
@@ -86,14 +86,4 @@ func (s *UserService) UpdateUser(ctx context.Context, id uint, req schema.Update
 
 func (s *UserService) DeleteUser(ctx context.Context, id uint) error {
 	return s.repo.UserRepo.DeleteUser(ctx, id)
-}
-
-func hashPassword(password string) (string, error) {
-	bytes, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
-	return string(bytes), err
-}
-
-func checkPassword(password, hash string) bool {
-	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
-	return err == nil
 }

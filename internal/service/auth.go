@@ -26,7 +26,7 @@ func (s *AuthService) Login(ctx context.Context, email, password string) (string
 		return "", errors.New("invalid email or password")
 	}
 
-	if !checkPassword(password, user.PasswordHash) {
+	if !auth.CheckPassword(password, user.PasswordHash) {
 		return "", errors.New("invalid email or password")
 	}
 
